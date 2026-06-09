@@ -13,6 +13,38 @@ cp .env.example .env
 uvicorn main:app --reload
 ```
 
+## Deploy on Render
+
+Render requires binding to `0.0.0.0` and the `$PORT` env var. **Do not use `--reload` in production.**
+
+**Start command** (set in Render dashboard → Settings → Start Command):
+
+```bash
+bash start.sh
+```
+
+Or explicitly:
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port $PORT
+```
+
+**Required env vars:**
+
+| Variable | Notes |
+|----------|--------|
+| `ENVIRONMENT` | `production` |
+| `DATABASE_URL` | Use Render Postgres URL (not SQLite) |
+| `MANTLE_RPC_URL` | Mantle Sepolia RPC |
+| `CONTRACT_ADDRESS` | Deployed contract |
+| `CORS_ORIGINS` | Your Vercel frontend URL, e.g. `https://your-app.vercel.app` |
+| `BOOTSTRAP_AGENTS_ON_STARTUP` | Keep `false` unless wallet has testnet MNT for gas |
+| `PRIVATE_KEY` | Optional — only if on-chain writes needed; fund wallet with MNT |
+
+**Health check path:** `/health`
+
+Agent bootstrap gas errors on startup are normal if `PRIVATE_KEY` is set but the wallet has no MNT. Leave `BOOTSTRAP_AGENTS_ON_STARTUP=false` or fund the wallet.
+
 ## Useful Endpoints
 
 - `GET /health` checks RPC and contract connectivity.

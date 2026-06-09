@@ -1,0 +1,30 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: aegisiq-api
+    runtime: python
+    rootDir: aegisiq/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: BOOTSTRAP_AGENTS_ON_STARTUP
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: MANTLE_RPC_URL
+        sync: false
+      - key: CONTRACT_ADDRESS
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: PRIVATE_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

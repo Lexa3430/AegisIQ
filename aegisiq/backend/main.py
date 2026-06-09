@@ -62,7 +62,11 @@ async def _run_contract_indexer() -> None:
         logger.warning("RPC not connected; contract indexer not started")
         return
 
-    await _bootstrap_onchain_agents()
+    if get_settings().bootstrap_agents_on_startup:
+        await _bootstrap_onchain_agents()
+    else:
+        logger.info("Skipping on-chain agent bootstrap on startup (set BOOTSTRAP_AGENTS_ON_STARTUP=true to enable)")
+
     await event_indexer.start()
 
 
@@ -85,18 +89,13 @@ app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://localhost:3001",
-        "http://127.0.0.1:3001",
-    ],
+    allow_origins=settings.cors_origin_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def home():
     return {"message": "AegisIQ Backend Running 🚀"}
 
