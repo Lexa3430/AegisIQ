@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06080f"/>
+      <stop offset="1" stop-color="#0c1220"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="40" y1="20" x2="140" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="180" height="180" rx="40" fill="url(#bg)"/>
+  <circle cx="90" cy="96" r="56" stroke="#22d3ee" stroke-opacity="0.12" stroke-width="2"/>
+  <circle cx="90" cy="96" r="36" stroke="#22d3ee" stroke-opacity="0.22" stroke-width="2"/>
+  <path
+    d="M90 32L128 52v35c0 29-19 55-38 63-19-8-38-34-38-63V52L90 32z"
+    stroke="url(#shield)"
+    stroke-width="5"
+    fill="#22d3ee"
+    fill-opacity="0.1"
+    filter="url(#glow)"
+  />
+  <path
+    d="M90 66L108 108h-8l-4-10h-22l-4 10h-8L90 66zm0 14l-7 18h14l-7-18z"
+    fill="url(#shield)"
+  />
+  <circle cx="90" cy="124" r="6" fill="#4ade80"/>
+  <circle cx="62" cy="78" r="5" fill="#22d3ee"/>
+  <circle cx="118" cy="78" r="5" fill="#4ade80"/>
+  <circle cx="90" cy="58" r="4" fill="#a78bfa"/>
+</svg>
