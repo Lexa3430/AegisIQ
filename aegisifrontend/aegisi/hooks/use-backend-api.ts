@@ -8,7 +8,7 @@ import {
   getTransactions,
   getWhales,
   simulateWhale,
-  WS_URL,
+  getWsUrl,
   type BackendHealth,
   type BackendSignal,
   type BackendTransaction,
@@ -271,7 +271,7 @@ export function useSignals(enabled = true, onArenaUpdate?: () => void) {
     let closed = false
 
     const connect = () => {
-      socket = new WebSocket(WS_URL)
+      socket = new WebSocket(getWsUrl())
 
       socket.onmessage = (event) => {
         try {

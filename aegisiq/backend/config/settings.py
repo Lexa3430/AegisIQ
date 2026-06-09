@@ -18,6 +18,7 @@ class Settings(BaseSettings):
         "http://localhost:3001,"
         "http://127.0.0.1:3001"
     )
+    cors_origin_regex: str | None = r"https://.*\.vercel\.app"
     database_url: str = "sqlite:///./aegisiq.db"
     mantle_rpc_url: str = "https://rpc.sepolia.mantle.xyz"
     contract_address: str = "0x42CF3742024Df63b4aEF53345349BBFE27C8Ee96"

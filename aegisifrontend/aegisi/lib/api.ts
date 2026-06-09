@@ -1,27 +1,32 @@
 import type { NotificationSettings } from "@/lib/notification-settings"
 
-function resolveApiBaseUrl(): string {
+const DEFAULT_LOCAL_API = "http://127.0.0.1:8000"
+
+export function getApiBaseUrl(): string {
   const envApiBase = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "").trim()
   if (envApiBase.length > 0) return envApiBase.replace(/\/$/, "")
   if (typeof window !== "undefined") return "/api/backend"
-  return "http://127.0.0.1:8000"
+  return DEFAULT_LOCAL_API
 }
 
-export function getApiBaseUrl(): string {
-  return resolveApiBaseUrl()
-}
-
-export const API_BASE_URL = "http://127.0.0.1:8000"
-
-function resolveWsUrl(): string {
+export function getWsUrl(): string {
   const envWs = (process.env.NEXT_PUBLIC_WS_URL ?? "").trim()
   if (envWs.length > 0) return envWs
-  const base = resolveApiBaseUrl()
-  if (base.startsWith("/")) return "ws://127.0.0.1:8000/ws"
-  return base.replace(/^http/, "ws").replace(/\/$/, "") + "/ws"
+
+  const base = getApiBaseUrl()
+  if (base.startsWith("/")) {
+    return (process.env.NEXT_PUBLIC_DEV_WS_URL ?? "ws://127.0.0.1:8000/ws").trim()
+  }
+
+  const wsBase = base.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:")
+  return `${wsBase.replace(/\/$/, "")}/ws`
 }
 
-export const WS_URL = resolveWsUrl()
+/** @deprecated use getApiBaseUrl() */
+export const API_BASE_URL = getApiBaseUrl()
+
+/** @deprecated use getWsUrl() */
+export const WS_URL = getWsUrl()
 
 export interface BackendHealth {
   ok: boolean
@@ -267,7 +272,7 @@ async function request<T>(path: string, init?: RequestOptions): Promise<T> {
 
   let response: Response
   try {
-    response = await fetch(`${resolveApiBaseUrl()}${path}`, {
+    response = await fetch(`${getApiBaseUrl()}${path}`, {
       ...fetchInit,
       signal: AbortSignal.timeout(timeoutMs),
       headers: {
@@ -277,10 +282,10 @@ async function request<T>(path: string, init?: RequestOptions): Promise<T> {
     })
   } catch (err) {
     if (err instanceof Error && err.name === "AbortError") {
-      throw new Error(`API timeout after ${timeoutMs}ms — is the backend running on port 8000?`)
+      throw new Error(`API timeout after ${timeoutMs}ms — is the backend reachable at ${getApiBaseUrl()}?`)
     }
     throw err instanceof Error
-      ? new Error(`${err.message} — check backend at http://127.0.0.1:8000`)
+      ? new Error(`${err.message} — check backend at ${getApiBaseUrl()}`)
       : new Error("Unable to reach backend API")
   }
 
